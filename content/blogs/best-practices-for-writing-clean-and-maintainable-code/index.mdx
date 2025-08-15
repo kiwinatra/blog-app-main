@@ -1,0 +1,169 @@
+---
+title: "Как развернуть приложения Next.js на Vercel."
+description: ошаговая инструкция по развертыванию Next.js приложений на платформе Vercel
+image: roman-synkevych-vXInUOv1n84-unsplash.jpg
+publishedAt: 2024-05-08 13:00:00
+updatedAt: 2024-05-08 13:00:00
+author: "киви"
+isPublished: true
+tags: 
+- code quality
+slug: best-practices-for-writing-clean-and-maintainable-code
+---
+
+
+
+## Деплой Next.js приложения на Vercel: полное руководство
+
+### 1. Подготовка проекта
+
+```bash
+# Проверка версии Next.js
+npm list next
+
+# Обновление до последней версии
+npm install next@latest react@latest react-dom@latest
+
+# Инициализация проекта (если нужно)
+npx create-next-app@latest
+```
+
+### 2. Настройка Vercel CLI
+
+```bash
+# Установка CLI
+npm install -g vercel
+
+# Авторизация
+vercel login
+
+# Проверка подключения
+vercel whoami
+```
+
+### 3. Конфигурация проекта
+`vercel.json`:
+
+```json
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    }
+  ]
+}
+```
+
+### 4. Процесс деплоя
+```bash
+# Превью деплоя
+vercel
+
+# Продакшен деплой
+vercel --prod
+
+# Альтернатива через Git
+git push origin main
+```
+
+### 5. Настройка окружения
+
+```bash
+# Локальное добавление переменных
+vercel env add
+
+# Список переменных
+vercel env ls
+
+# Для продакшена
+vercel env add --production
+```
+
+### 6. Полезные команды
+
+```bash
+# Просмотр деплоев
+vercel ls
+
+# Открыть проект
+vercel open
+
+# Получить логи
+vercel logs <project-id>
+```
+
+### 7. Интеграция с GitHub
+
+#### Подключите репозиторий в Vercel Dashboard
+
+#### Настройте автоматические деплои:
+
+> Push to main → Production
+
+> Pull Requests → Preview Deployments
+
+### 8. Оптимизации
+
+`next.config.js`:
+
+```js
+module.exports = {
+  images: {
+    domains: ['example.com'],
+    minimumCacheTTL: 60,
+  },
+  experimental: {
+    optimizeCss: true,
+    scrollRestoration: true,
+  },
+}
+```
+
+### 9. Мониторинг
+
+> Установите npm пакет
+```bash
+npm install @vercel/analytics
+```
+
+> Добавьте в _app.js
+```jsx
+import { Analytics } from '@vercel/analytics/react';
+
+export default function App({ Component, pageProps }) {
+  return (
+    <>
+      <Component {...pageProps} />
+      <Analytics />
+    </>
+  )
+}
+```
+
+
+### 10. Частые проблемы и решения
+
+##### Ошибка: Missing Build Script
+#### Решение:
+> Добавить в `package.json`:
+
+```json
+"scripts": {
+  "build": "next build"
+}
+```
+
+#### Ошибка: ENV Variables Missing
+##### Решение
+
+```bash
+vercel env pull .env.local
+```

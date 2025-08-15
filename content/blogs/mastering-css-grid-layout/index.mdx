@@ -1,0 +1,119 @@
+---
+title: "Освоение CSS Grid Layout: Полное руководство"
+description: "Dive into the world of CSS Grid Layout with this comprehensive guide. Learn how to create responsive and dynamic layouts using CSS Grid, and explore various examples and best practices for building modern web interfaces."
+image: kelly-sikkema--1_RZL8BGBM-unsplash.jpg
+publishedAt: 2022-11-12 13:00:00
+updatedAt: 2022-11-12 13:00:00
+author: "codebucks"
+isPublished: true
+tags:
+- css
+- web development
+slug: mastering-css-grid-layout
+---
+
+
+
+## Освоение CSS Grid Layout: Полное руководство
+
+CSS Grid Layout — это мощная система макетов, которая революционизировала способ создания веб-интерфейсов. В этом руководстве мы разберём все аспекты этой технологии.
+
+### Основы CSS Grid
+
+*Создание сетки*:
+
+```CSS
+.container {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 20px;
+}
+```
+
+#### Ключевые понятия:
+
+##### Грид-контейнер - элемент с display: grid
+
+##### Грид-элементы - прямые потомки контейнера
+
+##### Явные и неявные треки - заданные и автоматически созданные строки/колонки
+
+
+### Практические примеры
+
+#### 1. Адаптивная карточка продукта
+
+```css
+.product-card {
+  display: grid;
+  grid-template-areas:
+    "image title"
+    "image price"
+    "description description";
+}
+
+@media (max-width: 600px) {
+  .product-card {
+    grid-template-areas:
+      "image"
+      "title"
+      "price"
+      "description";
+  }
+}
+```
+
+#### 2. Многоуровневый макет страницы
+
+```css
+.layout {
+  display: grid;
+  grid-template:
+    "header header" 80px
+    "sidebar main" 1fr
+    "footer footer" 60px
+    / 250px 1fr;
+}
+```
+
+### Продвинутые техники
+
+#### Автоматическое размещение:
+
+```css 
+.grid {
+  grid-auto-flow: dense;
+}
+```
+
+#### Выравнивание:
+
+```css
+.item {
+  justify-self: center;
+  align-self: end;
+}
+```
+
+## Лучшие практики
+
+
+[] Используйте fr единицы для гибких размеров
+
+[] Комбинируйте Grid с Flexbox там, где это уместно
+
+[] Применяйте именованные области для сложных макетов
+
+[] Используйте minmax() для адаптивности
+
+### Ресурсы для изучения
+
+
+Официальная документация MDN](https://developer.mozilla.org/ru/docs/Web/CSS/CSS_grid_layout "Официальная документация MDN")
+
+Интерактивный тренажёр CSS Grid Garden
+
+Коллекция готовых шаблонов GridbyExample
+
+> CSS Grid — это будущее вёрстки. Освоив его, вы сможете создавать сложные адаптивные макеты с минимальными усилиями.
